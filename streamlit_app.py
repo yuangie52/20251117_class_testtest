@@ -96,19 +96,9 @@ with tab1:
         add_angle_arc(ax, scaled[0], scaled[2], scaled[1], color='red', label_offset=0.2)
 
         ax.set_aspect("equal", "box")
-        # 그래프페이퍼(모눈종이) 스타일 설정: 전체 범위는 넓게 잡아 모든 도형 표시
-        xmin, xmax, ymin, ymax = -2, 14, -2, 10
-        ax.set_xlim(xmin, xmax)
-        ax.set_ylim(ymin, ymax)
-        # 주 눈금 (1칸)과 보조 눈금 (0.5칸)을 설정해 모눈종이처럼 보이게 함
-        ax.set_xticks(np.arange(xmin, xmax + 1, 1))
-        ax.set_yticks(np.arange(ymin, ymax + 1, 1))
-        ax.set_xticks(np.arange(xmin, xmax + 0.5, 0.5), minor=True)
-        ax.set_yticks(np.arange(ymin, ymax + 0.5, 0.5), minor=True)
-        # 보조눈금(연한 선)과 주눈금(좀 더 진한 선)을 각각 그림
-        ax.grid(which='minor', color='#e9eef6', linewidth=0.6)
-        ax.grid(which='major', color='#cbd6e9', linewidth=1.0)
-        ax.set_facecolor('#fbfcff')
+        ax.set_xlim(-2, 14)
+        ax.set_ylim(-2, 10)
+        ax.grid(True, alpha=0.3)
         ax.legend(loc="upper right", fontsize=11)
         ax.set_xlabel("X", fontsize=11)
         ax.set_ylabel("Y", fontsize=11)
@@ -276,17 +266,9 @@ with tab2:
             add_angle_arc(ax, scaled[(i-1)%4], scaled[i], scaled[(i+1)%4], color='red', label_offset=0.2)
 
         ax.set_aspect("equal", "box")
-        # 그래프페이퍼(모눈종이) 스타일 설정: 동일한 전체 범위 사용
-        xmin, xmax, ymin, ymax = -2, 14, -2, 10
-        ax.set_xlim(xmin, xmax)
-        ax.set_ylim(ymin, ymax)
-        ax.set_xticks(np.arange(xmin, xmax + 1, 1))
-        ax.set_yticks(np.arange(ymin, ymax + 1, 1))
-        ax.set_xticks(np.arange(xmin, xmax + 0.5, 0.5), minor=True)
-        ax.set_yticks(np.arange(ymin, ymax + 0.5, 0.5), minor=True)
-        ax.grid(which='minor', color='#e9eef6', linewidth=0.6)
-        ax.grid(which='major', color='#cbd6e9', linewidth=1.0)
-        ax.set_facecolor('#fbfcff')
+        ax.set_xlim(-2, 12)
+        ax.set_ylim(-2, 8)
+        ax.grid(True, alpha=0.3)
         ax.legend(loc="upper right", fontsize=11)
         ax.set_xlabel("X", fontsize=11)
         ax.set_ylabel("Y", fontsize=11)
